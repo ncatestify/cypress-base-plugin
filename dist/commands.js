@@ -29,6 +29,8 @@ const tt_validate_canonical_url_1 = require("./commands/tt-validate-canonical-ur
 const tt_validate_viewport_meta_1 = require("./commands/tt-validate-viewport-meta");
 const tt_check_console_warnings_1 = require("./commands/tt-check-console-warnings");
 const tt_validate_form_labels_1 = require("./commands/tt-validate-form-labels");
+const tt_validate_sitemap_1 = require("./commands/tt-validate-sitemap");
+const tt_validate_sitemap_pages_1 = require("./commands/tt-validate-sitemap-pages");
 Cypress.Commands.add('ttEl', tt_el_1.ttEl);
 Cypress.Commands.add('ttAccessibility', tt_accessibility_1.ttAccessibility);
 Cypress.Commands.add('ttClickIfElementExist', tt_click_if_element_exist_1.ttClickIfElementExist);
@@ -56,3 +58,5 @@ Cypress.Commands.add('ttValidateCanonicalUrl', tt_validate_canonical_url_1.ttVal
 Cypress.Commands.add('ttValidateViewportMeta', tt_validate_viewport_meta_1.ttValidateViewportMeta);
 Cypress.Commands.add('ttCheckConsoleWarnings', tt_check_console_warnings_1.ttCheckConsoleWarnings);
 Cypress.Commands.add('ttValidateFormLabels', tt_validate_form_labels_1.ttValidateFormLabels);
+Cypress.Commands.add('ttValidateSitemap', tt_validate_sitemap_1.ttValidateSitemap);
+Cypress.Commands.add('ttValidateSitemapPages', tt_validate_sitemap_pages_1.ttValidateSitemapPages);
