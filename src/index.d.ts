@@ -34,6 +34,36 @@ declare global {
       ttValidateViewportMeta(): Chainable<Subject>
       ttCheckConsoleWarnings(): Chainable<Subject>
       ttValidateFormLabels(): Chainable<Subject>
+      /**
+       * Validate the sitemap of a website.
+       * @param checkStatus - false (default) validates sitemap structure only,
+       *   a number checks the first N URLs, a string like 'blog/*' checks all
+       *   URLs whose path matches the glob pattern ('*' matches any characters
+       *   including slashes, leading and trailing slashes are ignored)
+       * @param sitemapPath - Path or URL of the sitemap, defaults to '/sitemap.xml'
+       * @example cy.ttValidateSitemap() // structure only
+       * @example cy.ttValidateSitemap(50) // first 50 URLs
+       * @example cy.ttValidateSitemap('blog/*', '/sitemap_index.xml')
+       */
+      ttValidateSitemap(
+        checkStatus?: false | number | string,
+        sitemapPath?: string
+      ): Chainable<string[]>
+      /**
+       * Visit sitemap pages and validate each page with the fast checks:
+       * single H1, title, meta description, viewport, canonical URL,
+       * image responses and form labels.
+       * @param limit - Number of pages to visit in sitemap order, 0 for all (default 20)
+       * @param exclude - URL parts; pages containing one are skipped
+       * @param sitemapPath - Path or URL of the sitemap, defaults to '/sitemap.xml'
+       * @example cy.ttValidateSitemapPages() // first 20 pages
+       * @example cy.ttValidateSitemapPages(0, ['/impressum']) // all but imprint
+       */
+      ttValidateSitemapPages(
+        limit?: number,
+        exclude?: string[],
+        sitemapPath?: string
+      ): Chainable<string[]>
     }
   }
 }
