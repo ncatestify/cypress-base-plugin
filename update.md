@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.2.9
+
+- Add ttValidateSitemapPages command that visits sitemap pages in order and validates each with the fast checks (H1, title, meta description, viewport, canonical, images, form labels), with limit (default 20, 0 for all), exclude list and sitemapPath parameters
+- Document the CYPRESS_BASE_URL workflow to run the suite against any live site
+- Add ttValidateSitemap command with documented checkStatus options: false (structure validation only), number (check first N URLs) and string glob pattern like 'blog/*' (check matching URL paths)
+- Optional sitemapPath parameter (default '/sitemap.xml') for custom sitemap locations like '/sitemap_index.xml'
+- Check internal sitemap URLs via browser fetch (5 at a time, timeout scaled to the URL count so slow or redirecting sites such as language redirects do not hit the 4s command timeout) with HEAD and GET fallback, external URLs via cy.request
+- Resolve sitemap indexes automatically, aggregate child sitemap URLs before the check mode is applied
+- Support HTTP basic authentication from the baseUrl for sitemap and URL requests
+- Yield the full sitemap URL list for follow-up checks
+- Add Eleventy e2e test that the first 20 sitemap URLs respond with status 200
+- Add Eleventy fixture sitemaps: generated sitemap.xml, robots.txt and static sitemap-ok, sitemap-pages-wildcard, sitemap-invalid, sitemap-index fixtures
+- Remove stale Eleventy build artifacts (css-file-not-laoding, console-log)
+- Add cypress tap verification workflow to CLAUDE.md
+
 ## 2.2.8
 
 - Add addCredentialsToUrl util that injects basic auth credentials into internal image URLs
