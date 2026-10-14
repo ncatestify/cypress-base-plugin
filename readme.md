@@ -210,6 +210,45 @@ cy.ttValidateLanguageTag('en') // English
 cy.ttValidateImprintClickable()
 ```
 
+### Sitemap Validation
+
+```ts
+// Validate sitemap structure only (exists, valid XML, logs URL count)
+cy.ttValidateSitemap()
+
+// Check the first 50 URLs return a valid HTTP status (2xx-3xx)
+cy.ttValidateSitemap(50)
+
+// Check only URLs whose path matches a glob pattern
+// '*' matches any characters including slashes
+cy.ttValidateSitemap('blog/*')
+
+// Custom sitemap path (defaults to '/sitemap.xml', e.g. for WordPress)
+cy.ttValidateSitemap('blog/*', '/sitemap_index.xml')
+```
+
+Internal URLs are checked in parallel via browser requests for speed,
+external URLs via Cypress requests. Sitemap indexes are resolved
+automatically. The command yields the full URL list for further checks.
+
+### Check every page of your site
+
+```ts
+// Visit sitemap pages and run the fast checks on each page
+// (single H1, title, meta description, viewport, canonical,
+//  image responses, form labels)
+cy.ttValidateSitemapPages() // first 20 pages
+cy.ttValidateSitemapPages(50) // more pages
+cy.ttValidateSitemapPages(0) // every page
+cy.ttValidateSitemapPages(20, ['/impressum']) // exclude URLs containing a part
+```
+
+Point your whole test suite at any site without touching the config:
+
+```bash
+export CYPRESS_BASE_URL=https://your-website.com && npx cypress open
+```
+
 ### Security
 
 ```ts
