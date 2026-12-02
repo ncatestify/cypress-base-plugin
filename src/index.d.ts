@@ -74,3 +74,5 @@ export abstract class BasePage {
     name?: string
   ): Cypress.Chainable<JQuery<HTMLElement>>
 }
+
+export { ttEl } from './commands/tt-el'
