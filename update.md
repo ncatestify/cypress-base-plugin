@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.10
+
+- Export the ttEl function from the package index so page objects can call it synchronously inside getters for automatic name extraction in the command log
+- cy.ttEl cannot extract the calling getter name because Cypress commands execute from the command queue without the caller stack, the synchronous function call keeps the getter frame on the stack
+- BasePage.el keeps working unchanged, ttEl is the standalone form of the same behavior
+
 ## 2.2.9
 
 - Add ttValidateSitemapPages command that visits sitemap pages in order and validates each with the fast checks (H1, title, meta description, viewport, canonical, images, form labels), with limit (default 20, 0 for all), exclude list and sitemapPath parameters
