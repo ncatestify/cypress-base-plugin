@@ -1,0 +1,37 @@
+{
+  "skills": {
+    "cypress-author": {
+      "commit": "677cc05f88812f4b9c987e33b654a64c7c2feb8f",
+      "computedHash": "50d82db526dfcf8a0ee5268bde69cc3512be898b809aba8fd7156e386c33e809",
+      "installMode": "copy",
+      "skillPath": "skills/cypress-author/SKILL.md",
+      "source": "cypress-io/ai-toolkit",
+      "sourceType": "github"
+    },
+    "cypress-docs": {
+      "commit": "677cc05f88812f4b9c987e33b654a64c7c2feb8f",
+      "computedHash": "2d3807e315cb1b54f4669eac2424abb6b1f22b06f203467ed22980295f1c465b",
+      "installMode": "copy",
+      "skillPath": "skills/cypress-docs/SKILL.md",
+      "source": "cypress-io/ai-toolkit",
+      "sourceType": "github"
+    },
+    "cypress-explain": {
+      "commit": "677cc05f88812f4b9c987e33b654a64c7c2feb8f",
+      "computedHash": "49290d4372b11a0fbbec951e3083074205ec6acf30bdd506aa50c730c2aa95e5",
+      "installMode": "copy",
+      "skillPath": "skills/cypress-explain/SKILL.md",
+      "source": "cypress-io/ai-toolkit",
+      "sourceType": "github"
+    },
+    "cypress-tap": {
+      "commit": "677cc05f88812f4b9c987e33b654a64c7c2feb8f",
+      "computedHash": "58282fc09416f5ceeeee8f34efd0513b1c1e060fb911880225662d6c70ca7ce0",
+      "installMode": "copy",
+      "skillPath": "skills/cypress-tap/SKILL.md",
+      "source": "cypress-io/ai-toolkit",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
