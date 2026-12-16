@@ -17,6 +17,8 @@ You don't need to write complex test code - just call our simple commands.
 
 ### 1. Install the plugin
 
+Requires Cypress 16. For Cypress 15 use version 2 of this plugin.
+
 ```bash
 npm install cypress-ncatestify-plugin --save-dev
 ```
@@ -159,6 +161,44 @@ cy.ttEl('#username', 'usernameInput') // Logs: usernameInput
 cy.ttEl('h1') // Logs: h1
 ```
 
+### Find Common Bugs
+
+Fast checks for bugs that are easy to miss and work on any website. They only
+read pages and never submit a form. Copy this spec to get started:
+
+```ts
+describe('Common bugs', () => {
+  beforeEach(() => cy.visit('/'))
+
+  it('opens 10 different pages', () => cy.ttEveryInternalLinkIsLoading())
+  it('fits on a phone', () => cy.ttValidateMobileLayout())
+  it('has no dead anchor links', () => cy.ttValidateAnchorLinks())
+  it('can be found by search engines', () => cy.ttValidateIndexable())
+  it('uses https everywhere', () => cy.ttDetectHttp())
+  it('redirects http to https', () => cy.ttValidateHttpsRedirect())
+  it('has a helpful 404 page', () => cy.ttInvalidPath404())
+})
+```
+
+```ts
+// Page must not scroll sideways on a phone, reports the elements that stick out
+cy.ttValidateMobileLayout() // 375px
+cy.ttValidateMobileLayout(320) // Smaller phone
+
+// Every '#section' link needs a target on the page
+cy.ttValidateAnchorLinks()
+cy.ttValidateAnchorLinks(['cookie-settings']) // Skip links handled by JavaScript
+
+// No noindex (meta tag or header) and no block by robots.txt
+cy.ttValidateIndexable()
+
+// http redirects to https, never back to http, and never in a loop
+cy.ttValidateHttpsRedirect() // Skipped when the baseUrl uses http
+```
+
+Staging sites are usually hidden on purpose, so run `ttValidateIndexable` only
+against the live site.
+
 ### Link Validation
 
 ```ts
@@ -166,7 +206,8 @@ cy.ttEl('h1') // Logs: h1
 cy.ttEveryInternalLinkStatusOk()
 cy.ttEveryInternalLinkStatusOk(1, ['35ea10a0-8a8e-4a59-b7c5-dcf0361dd90a', 'b']) // Exclude specific links
 
-// Visit each internal link to verify it loads
+// Visit internal links to verify they load. Picks one link per URL pattern
+// first (/blog/*, /shop/*), so 10 pages cover many page types
 cy.ttEveryInternalLinkIsLoading() // Default: 10 links
 cy.ttEveryInternalLinkIsLoading(20) // Check 20 links
 cy.ttEveryInternalLinkIsLoading(10, ['35ea10a0-8a8e-4a59-b7c5-dcf0361dd90a', 'b']) // Exclude specific links
@@ -196,17 +237,30 @@ cy.ttAccessibility()
 cy.ttAccessibility('.main-content') // Test specific area
 ```
 
+```ts
+// Every form field needs a label
+cy.ttValidateFormLabels()
+```
+
 ### SEO Checks
 
 ```ts
 // Verify only one H1 tag exists
 cy.ttOnlyOneH1()
 
+// Check the head tags
+cy.ttValidateTitleTag()
+cy.ttValidateMetaDescription()
+cy.ttValidateViewportMeta()
+cy.ttValidateFavicon()
+cy.ttValidateCanonicalUrl() // Also fails if a subpage points to the homepage
+
 // Check language tag
 cy.ttValidateLanguageTag('de') // German
 cy.ttValidateLanguageTag('en') // English
 
-// Check imprint/legal link exists
+// Check that a visible imprint link exists and can be clicked.
+// Accept the cookie banner first if it covers the page
 cy.ttValidateImprintClickable()
 ```
 
@@ -252,21 +306,25 @@ export CYPRESS_BASE_URL=https://your-website.com && npx cypress open
 ### Security
 
 ```ts
-// Find any non-HTTPS links
+// Find http links, and http images, scripts, styles and iframes on https pages
 cy.ttDetectHttp()
 
-// Check no Google services loaded
+// Check that no Google Fonts or Google Maps are loaded
 cy.ttValidateNoGoogleServices()
 ```
 
 ### Error Handling
 
 ```ts
-// Verify 404 pages work correctly
+// Unknown URLs return 404 with a page that is not blank, shows no stack trace
+// and links back to the website. Leaves the browser on the error page
 cy.ttInvalidPath404()
 
 // Monitor console errors
 cy.ttSetupConsoleErrorListener()
+
+// Fail on console warnings
+cy.ttCheckConsoleWarnings()
 ```
 
 ### Cookie Management
@@ -301,11 +359,11 @@ cy.ttElementExists('.modal').then((exists) => {
 })
 ```
 
-### Run All Tests
+### Run Several Checks at Once
 
 ```ts
-// Execute complete test suite
-cy.ttRunTestifyBaseTests()
+// Accessibility, Google services, images, links, imprint, H1 and http links
+cy.ttValidatePageContent()
 ```
 
 ---
@@ -370,7 +428,7 @@ Some links like `mailto:`, `tel:`, `javascript:` are automatically skipped. Exte
 ### Run tests
 
 ```bash
-npm test              # Unit tests
+npx vitest run        # Unit tests
 npm run cy:run        # Cypress tests
 npm run typecheck     # Type checking
 npm run lint          # ESLint
