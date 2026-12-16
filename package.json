@@ -32,14 +32,13 @@
   "author": "Roland Golla",
   "license": "MIT",
   "engines": {
-    "node": "^22.0.0 || >=24.0.0",
+    "node": "^22.0.0 || ^24.0.0 || >=26.0.0",
     "npm": ">=10.0.0"
   },
   "peerDependencies": {
     "axe-core": "^4.0.0",
     "chai": "^4.3.10 || ^5.0.0 || ^6.0.0",
-    "cypress": "^15.0.0",
-    "cypress-axe": "^1.5.0",
+    "cypress": "^16.0.0",
     "typescript": "^5.0.0"
   },
   "devDependencies": {
@@ -50,8 +49,7 @@
     "axe-core": "^4.11.1",
     "chai": "^6.2.2",
     "copyfiles": "^2.4.1",
-    "cypress": "^15.21.1",
-    "cypress-axe": "^1.7.0",
+    "cypress": "^16.6.0",
     "eslint": "^9.39.3",
     "eslint-plugin-chai-friendly": "^1.2.1",
     "eslint-plugin-cypress": "^6.4.4",
