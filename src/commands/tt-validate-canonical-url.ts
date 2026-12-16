@@ -1,3 +1,5 @@
+import { canonicalPointsToHomepage } from '../utils/canonical'
+
 export const ttValidateCanonicalUrl = (): void => {
   cy.log('ttValidateCanonicalUrl - NCA TESTIFY')
   cy.get('head link[rel="canonical"]')
@@ -24,5 +26,13 @@ export const ttValidateCanonicalUrl = (): void => {
       ).to.eq('https:')
 
       cy.log(`Canonical URL: ${canonicalUrl.href}`)
+
+      cy.location('pathname').then((pagePath) => {
+        if (canonicalPointsToHomepage(canonicalUrl.pathname, pagePath)) {
+          throw new Error(
+            `Canonical URL of ${pagePath} points to the homepage: ${canonicalUrl.href}`
+          )
+        }
+      })
     })
 }
