@@ -1,12 +1,13 @@
 "use strict";
-/// <reference types="cypress" />
-/// <reference path="../index.d.ts" />
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ttEveryInternalLinkIsLoading = void 0;
+/// <reference types="cypress" />
+/// <reference path="../index.d.ts" />
+const pickVariedLinks_1 = require("../utils/pickVariedLinks");
 const ttEveryInternalLinkIsLoading = (limit = 10, exclude = []) => {
     cy.log('everyInternalLinkIsLoading - NCA TESTIFY');
     cy.ttGetInternalLinks('', exclude).then((internalLinks) => {
-        const linksToValidate = internalLinks.slice(0, limit);
+        const linksToValidate = (0, pickVariedLinks_1.pickVariedLinks)(internalLinks, limit);
         cy.log(`Found ${internalLinks.length} unique internal links, validating ${linksToValidate.length}`);
         linksToValidate.forEach((href) => {
             if (href.includes('.pdf')) {

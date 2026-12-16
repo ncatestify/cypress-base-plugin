@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ttValidateCanonicalUrl = void 0;
+const canonical_1 = require("../utils/canonical");
 const ttValidateCanonicalUrl = () => {
     cy.log('ttValidateCanonicalUrl - NCA TESTIFY');
     cy.get('head link[rel="canonical"]')
@@ -23,6 +24,11 @@ const ttValidateCanonicalUrl = () => {
         }
         expect(canonicalUrl.protocol, `Canonical URL should use HTTPS, got: ${canonicalUrl.protocol}`).to.eq('https:');
         cy.log(`Canonical URL: ${canonicalUrl.href}`);
+        cy.location('pathname').then((pagePath) => {
+            if ((0, canonical_1.canonicalPointsToHomepage)(canonicalUrl.pathname, pagePath)) {
+                throw new Error(`Canonical URL of ${pagePath} points to the homepage: ${canonicalUrl.href}`);
+            }
+        });
     });
 };
 exports.ttValidateCanonicalUrl = ttValidateCanonicalUrl;
