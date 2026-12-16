@@ -1,0 +1,4 @@
+{
+  "layout": "base-layout.njk",
+  "eleventyExcludeFromCollections": true
+}
