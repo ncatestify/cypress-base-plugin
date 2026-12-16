@@ -7,10 +7,15 @@ describe('ttInvalidPath404', () => {
     cy = {
       log: vi.fn(),
       request: vi.fn(() => ({
-        then: vi.fn((cb: any) => cb({ status: 404 }))
-      }))
+        then: vi.fn((cb: any) =>
+          cb({ status: 404, headers: { 'content-type': 'text/html' } })
+        )
+      })),
+      visit: vi.fn(),
+      document: vi.fn(() => ({ should: vi.fn() }))
     }
     global.cy = cy
+    global.assert = { equal: vi.fn() } as any
     vi.stubGlobal('Cypress', {
       config: vi.fn(() => 'https://example.com')
     })
@@ -42,7 +47,11 @@ describe('ttInvalidPath404', () => {
     const { ttInvalidPath404 } =
       await import('../src/commands/tt-invalid-path-404')
     ttInvalidPath404()
-    expect(assertFn).toHaveBeenCalledWith(404, 404)
+    expect(assertFn).toHaveBeenCalledWith(
+      404,
+      404,
+      'Status of /TESTIFY.invalidUrl'
+    )
   })
 
   test('includes auth when baseUrl has credentials', async () => {
