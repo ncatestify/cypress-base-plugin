@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx cypress install
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npx tsc --noEmit -p cypress
+      - run: npx vitest run
+      - run: npm run build
+      - name: Check that dist is up to date
+        run: |
+          git status --porcelain dist
+          test -z "$(git status --porcelain dist)"
+      - name: Start fixture site
+        working-directory: eleventy-page
+        run: |
+          npm ci
+          npx @11ty/eleventy --serve --port=8080 &
+          timeout 60 sh -c 'until curl -sf http://localhost:8080 > /dev/null; do sleep 1; done'
+      - run: npx cypress run --browser chrome
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: cypress-screenshots
+          path: cypress/screenshots
+          if-no-files-found: ignore
