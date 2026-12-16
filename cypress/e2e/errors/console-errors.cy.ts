@@ -1,4 +1,10 @@
 describe('Console Error Tests', () => {
+  beforeEach(() => {
+    // The fixture page throws on purpose. Without this handler Cypress would
+    // fail the test before the command can report the collected errors.
+    cy.on('uncaught:exception', () => false)
+  })
+
   it('Detects no errors on a clean page', () => {
     cy.visit('/')
     cy.ttSetupConsoleErrorListener()
