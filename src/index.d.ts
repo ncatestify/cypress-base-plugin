@@ -9,17 +9,32 @@ declare global {
       ttCookieAllAcceptClick(): Chainable<Subject>
       ttDetectHttp(): Chainable<Subject>
       ttElementExists(element: string): Chainable<boolean>
-  ttEveryInternalLinkIsLoading(limit?: number, exclude?: string[]): Chainable<Subject>
-  ttEveryInternalLinkStatusOk(minLinksRequired?: number, exclude?: string[]): Chainable<Subject>
-  ttGetInternalLinks(linkSelector?: string, exclude?: string[]): Chainable<string[]>
-      ttInvalidPath404(): Chainable<Subject>
+      ttEveryInternalLinkIsLoading(
+        limit?: number,
+        exclude?: string[]
+      ): Chainable<Subject>
+      ttEveryInternalLinkStatusOk(
+        minLinksRequired?: number,
+        exclude?: string[]
+      ): Chainable<Subject>
+      ttGetInternalLinks(
+        linkSelector?: string,
+        exclude?: string[]
+      ): Chainable<string[]>
+      /**
+       * Fail if an unknown URL does not return 404, or if its error page is
+       * blank, shows a stack trace or has no link back to the website.
+       * Leaves the browser on the error page.
+       * @param path - Unknown path to open (default '/TESTIFY.invalidUrl')
+       */
+      ttInvalidPath404(path?: string): Chainable<Subject>
       ttOnlyOneH1(): Chainable<Subject>
       ttPageLoaded(): Chainable<Subject>
       ttSetupConsoleErrorListener(): Chainable<Subject>
       ttThreshold(threshold?: number): Chainable<Subject>
       ttValidateAllImagesResponseStatusOk(pageUrl?: string): Chainable<Subject>
       ttValidateImprintClickable(): Chainable<Subject>
-      ttValidateLanguageTag(language: string): Chainable<Subject>
+      ttValidateLanguageTag(language?: string): Chainable<Subject>
       ttValidateNoGoogleServices(): Chainable<Subject>
       ttValidatePageContent(): Chainable<Subject>
       ttValidateSubpagesAndImages(
@@ -64,6 +79,29 @@ declare global {
         exclude?: string[],
         sitemapPath?: string
       ): Chainable<string[]>
+      /**
+       * Fail if the page scrolls sideways on a phone and name the elements
+       * that stick out. Reloads the page at the given width.
+       * @param width - Viewport width in pixels (default 375)
+       */
+      ttValidateMobileLayout(width?: number): Chainable<Subject>
+      /**
+       * Fail if a '#section' link has no target on the current page.
+       * @param exclude - Parts of anchors to skip, e.g. links that open a
+       *   consent dialog with JavaScript
+       * @example cy.ttValidateAnchorLinks(['cookie-settings'])
+       */
+      ttValidateAnchorLinks(exclude?: string[]): Chainable<Subject>
+      /**
+       * Fail if noindex (meta tag or header) or robots.txt hides the current
+       * page from search engines, for example left over from staging.
+       */
+      ttValidateIndexable(): Chainable<Subject>
+      /**
+       * Fail if http does not redirect to https, https redirects back to http
+       * or a redirect never ends. Skipped when the baseUrl uses http.
+       */
+      ttValidateHttpsRedirect(): Chainable<Subject>
     }
   }
 }
