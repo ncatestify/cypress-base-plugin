@@ -70,15 +70,15 @@ describe('ttEveryInternalLinkStatusOk', () => {
     )
   })
 
-  test('skips non-HTML content', () => {
+  test('checks non-HTML content like PDFs', () => {
     setupTest(['https://example.com/file.pdf'], {
-      default: { status: 200, headers: { 'content-type': 'application/pdf' } }
+      default: { status: 404, headers: { 'content-type': 'application/pdf' } }
     })
 
     ttEveryInternalLinkStatusOk()
 
     expect(cy.log).toHaveBeenCalledWith(
-      '⏭️ Testing https://example.com/file.pdf: Skipped (content-type: application/pdf)'
+      '❌ Testing https://example.com/file.pdf: 404'
     )
   })
 

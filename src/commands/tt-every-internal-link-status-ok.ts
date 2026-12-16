@@ -15,19 +15,13 @@ export const ttEveryInternalLinkStatusOk = (
         url,
         failOnStatusCode: false
       }).then((resp) => {
-        if (resp.headers['content-type']?.includes('text/html')) {
-          const validStatuses = [200, 301, 302]
-          const success = validStatuses.includes(resp.status)
-          cy.log(`${success ? '✅' : '❌'} Testing ${url}: ${resp.status}`)
+        // Every content type counts: a missing PDF is a broken link, too
+        const success = resp.status >= 200 && resp.status < 400
+        cy.log(`${success ? '✅' : '❌'} Testing ${url}: ${resp.status}`)
 
-          if (!success) {
-            failedLinks.push({ url, status: resp.status })
-            cy.log(`⚠️ Link validation failed: ${url} returned ${resp.status}`)
-          }
-        } else {
-          cy.log(
-            `⏭️ Testing ${url}: Skipped (content-type: ${resp.headers['content-type']})`
-          )
+        if (!success) {
+          failedLinks.push({ url, status: resp.status })
+          cy.log(`⚠️ Link validation failed: ${url} returned ${resp.status}`)
         }
       })
     })
