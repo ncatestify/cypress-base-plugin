@@ -1,5 +1,6 @@
 /// <reference types="cypress" />
 /// <reference path="../index.d.ts" />
+import { pickVariedLinks } from '../utils/pickVariedLinks'
 
 export const ttEveryInternalLinkIsLoading = (
   limit: number = 10,
@@ -8,7 +9,7 @@ export const ttEveryInternalLinkIsLoading = (
   cy.log('everyInternalLinkIsLoading - NCA TESTIFY')
 
   cy.ttGetInternalLinks('', exclude).then((internalLinks: string[]) => {
-    const linksToValidate = internalLinks.slice(0, limit)
+    const linksToValidate = pickVariedLinks(internalLinks, limit)
 
     cy.log(
       `Found ${internalLinks.length} unique internal links, validating ${linksToValidate.length}`

@@ -2,7 +2,7 @@
 {
   "extends": "../tsconfig.json",
   "compilerOptions": {
-    "types": ["cypress"],
+    "types": ["cypress", "node"],
     "rootDir": "..",
     "noEmit": true
   },

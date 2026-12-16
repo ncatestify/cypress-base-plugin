@@ -27,6 +27,12 @@ import { ttValidateCanonicalUrl } from './commands/tt-validate-canonical-url'
 import { ttValidateViewportMeta } from './commands/tt-validate-viewport-meta'
 import { ttCheckConsoleWarnings } from './commands/tt-check-console-warnings'
 import { ttValidateFormLabels } from './commands/tt-validate-form-labels'
+import { ttValidateSitemap } from './commands/tt-validate-sitemap'
+import { ttValidateSitemapPages } from './commands/tt-validate-sitemap-pages'
+import { ttValidateAnchorLinks } from './commands/tt-validate-anchor-links'
+import { ttValidateHttpsRedirect } from './commands/tt-validate-https-redirect'
+import { ttValidateIndexable } from './commands/tt-validate-indexable'
+import { ttValidateMobileLayout } from './commands/tt-validate-mobile-layout'
 
 Cypress.Commands.add('ttEl', ttEl)
 Cypress.Commands.add('ttAccessibility', ttAccessibility)
@@ -61,3 +67,9 @@ Cypress.Commands.add('ttValidateCanonicalUrl', ttValidateCanonicalUrl)
 Cypress.Commands.add('ttValidateViewportMeta', ttValidateViewportMeta)
 Cypress.Commands.add('ttCheckConsoleWarnings', ttCheckConsoleWarnings)
 Cypress.Commands.add('ttValidateFormLabels', ttValidateFormLabels)
+Cypress.Commands.add('ttValidateSitemap', ttValidateSitemap)
+Cypress.Commands.add('ttValidateSitemapPages', ttValidateSitemapPages)
+Cypress.Commands.add('ttValidateAnchorLinks', ttValidateAnchorLinks)
+Cypress.Commands.add('ttValidateHttpsRedirect', ttValidateHttpsRedirect)
+Cypress.Commands.add('ttValidateIndexable', ttValidateIndexable)
+Cypress.Commands.add('ttValidateMobileLayout', ttValidateMobileLayout)

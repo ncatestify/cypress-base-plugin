@@ -1,32 +1,48 @@
-import { expect } from 'chai'
+import { isInternal } from '../utils/isInternal'
+
+const IMPRINT_TEXT = /impressum|imprint|legal notice/i
+const IMPRINT_PATH = /impressum|imprint|legal/i
+
+const withoutTrailingSlash = (path: string): string => path.replace(/\/+$/, '')
 
 export const ttValidateImprintClickable = (): void => {
-  cy.get('a').as('ttImprintLinks')
+  cy.log('ttValidateImprintClickable - NCA TESTIFY')
 
-  cy.get('@ttImprintLinks')
-    .each(($el, _index, _$list) => {
-      if ($el.text().toLowerCase().includes('impressum')) {
-        const element = $el.get(0)
-        const rect = element.getBoundingClientRect()
-        const elAtPoint = document.elementFromPoint(
-          rect.left + rect.width / 2,
-          rect.top + rect.height / 2
-        )
-        const clickable = elAtPoint === element || element.contains(elAtPoint)
-        if (clickable) {
-          cy.wrap($el).click()
-          cy.window().then((win) => {
-            const isImpressum = win.location.href.includes('/impressum')
-            expect(isImpressum).to.be.true
-            return false // to break out of the each loop
-          })
-        }
-      }
-    })
+  cy.get('body').then(($body) => {
+    const links = $body.find('a[href]').toArray() as HTMLElement[]
+    const link = links.find(
+      (element): element is HTMLAnchorElement =>
+        IMPRINT_TEXT.test(element.textContent ?? '') &&
+        Cypress.dom.isVisible(element)
+    )
 
-  cy.get('@ttImprintLinks').then(($list) => {
-    if ($list.length === 0) {
-      expect(false).to.be.true // Fails the test if no clickable link is found
+    if (!link) {
+      throw new Error('No visible imprint link found')
     }
+
+    const { href, pathname } = link
+
+    if (!isInternal(href)) {
+      // Another origin cannot be inspected after the click
+      cy.request(href)
+      return
+    }
+
+    // Cypress hangs when a click leaves https for http, even if the server
+    // redirects back. ttDetectHttp reports such links.
+    if (link.ownerDocument.location.protocol === 'https:') {
+      link.protocol = 'https:'
+    }
+
+    // A new tab cannot be followed by Cypress
+    cy.wrap(link).invoke('removeAttr', 'target').click()
+    cy.location('pathname').should((path) => {
+      const reached =
+        withoutTrailingSlash(path) === withoutTrailingSlash(pathname) ||
+        IMPRINT_PATH.test(path)
+      expect(reached, `Imprint link ${href} should open, got ${path}`).to.equal(
+        true
+      )
+    })
   })
 }

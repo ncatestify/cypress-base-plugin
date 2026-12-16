@@ -1,30 +1,40 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ttValidateImprintClickable = void 0;
-const chai_1 = require("chai");
+const isInternal_1 = require("../utils/isInternal");
+const IMPRINT_TEXT = /impressum|imprint|legal notice/i;
+const IMPRINT_PATH = /impressum|imprint|legal/i;
+const withoutTrailingSlash = (path) => path.replace(/\/+$/, '');
 const ttValidateImprintClickable = () => {
-    cy.get('a').as('ttImprintLinks');
-    cy.get('@ttImprintLinks')
-        .each(($el, _index, _$list) => {
-        if ($el.text().toLowerCase().includes('impressum')) {
-            const element = $el.get(0);
-            const rect = element.getBoundingClientRect();
-            const elAtPoint = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
-            const clickable = elAtPoint === element || element.contains(elAtPoint);
-            if (clickable) {
-                cy.wrap($el).click();
-                cy.window().then((win) => {
-                    const isImpressum = win.location.href.includes('/impressum');
-                    (0, chai_1.expect)(isImpressum).to.be.true;
-                    return false; // to break out of the each loop
-                });
-            }
+    cy.log('ttValidateImprintClickable - NCA TESTIFY');
+    cy.get('body').then(($body) => {
+        const links = $body.find('a[href]').toArray();
+        const link = links.find((element) => {
+            var _a;
+            return IMPRINT_TEXT.test((_a = element.textContent) !== null && _a !== void 0 ? _a : '') &&
+                Cypress.dom.isVisible(element);
+        });
+        if (!link) {
+            throw new Error('No visible imprint link found');
         }
-    });
-    cy.get('@ttImprintLinks').then(($list) => {
-        if ($list.length === 0) {
-            (0, chai_1.expect)(false).to.be.true; // Fails the test if no clickable link is found
+        const { href, pathname } = link;
+        if (!(0, isInternal_1.isInternal)(href)) {
+            // Another origin cannot be inspected after the click
+            cy.request(href);
+            return;
         }
+        // Cypress hangs when a click leaves https for http, even if the server
+        // redirects back. ttDetectHttp reports such links.
+        if (link.ownerDocument.location.protocol === 'https:') {
+            link.protocol = 'https:';
+        }
+        // A new tab cannot be followed by Cypress
+        cy.wrap(link).invoke('removeAttr', 'target').click();
+        cy.location('pathname').should((path) => {
+            const reached = withoutTrailingSlash(path) === withoutTrailingSlash(pathname) ||
+                IMPRINT_PATH.test(path);
+            expect(reached, `Imprint link ${href} should open, got ${path}`).to.equal(true);
+        });
     });
 };
 exports.ttValidateImprintClickable = ttValidateImprintClickable;

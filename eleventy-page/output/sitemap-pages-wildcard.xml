@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/blog/post1/</loc></url>
+  <url><loc>/blog/post2/</loc></url>
+  <url><loc>/blog/not-existing/</loc></url>
+  <url><loc>/impressum/</loc></url>
+  <url><loc>/not-existing-page/</loc></url>
+</urlset>

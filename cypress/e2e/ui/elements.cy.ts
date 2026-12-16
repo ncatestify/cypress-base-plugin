@@ -1,3 +1,5 @@
+import { expectFailure } from '../../support/expectFailure'
+
 describe('Element Tests', () => {
   beforeEach(() => {
     cy.visit('/')
@@ -15,5 +17,11 @@ describe('Element Tests', () => {
 
   it('Check threshold', () => {
     cy.ttThreshold()
+  })
+
+  it('Detects: page weight above the threshold', (done) => {
+    cy.visit('/')
+    expectFailure('Page weight exceeds threshold', done)
+    cy.ttThreshold(0.001)
   })
 })
