@@ -1,5 +1,34 @@
 # Changelog
 
+## 3.0.0
+
+Breaking changes:
+
+- Require Cypress 16, for Cypress 15 stay on version 2
+- Remove the cypress-axe dependency, which does not support Cypress 16. ttAccessibility uses axe-core directly, supports the context and options parameters and lists rule, impact and selector of each violation. It works without importing cypress-axe in the support file
+- Stricter checks can turn green suites red, because these bugs were not reported before:
+  - ttValidateNoGoogleServices never detected anything, it now reports Google Fonts and Google Maps
+  - ttDetectHttp skipped every link containing "tel" or "mailto", such as http://hotel.example, and now also reports http images, scripts, styles and iframes on https pages
+  - ttValidateImprintClickable passed without an imprint link or with a covered one
+  - ttEveryInternalLinkStatusOk ignored missing PDFs and other files
+  - ttValidateCanonicalUrl accepted subpages with a canonical URL pointing to the homepage
+  - ttInvalidPath404 also checks that the error page is not blank, shows no stack trace and links back to the website. It now leaves the browser on the error page
+
+New commands:
+
+- Add ttValidateMobileLayout to find pages that scroll sideways on a phone
+- Add ttValidateAnchorLinks to find '#section' links without a target
+- Add ttValidateIndexable to find noindex and robots.txt blocks left over from staging
+- Add ttValidateHttpsRedirect to find missing, reversed and endless https redirects
+
+Improvements:
+
+- ttEveryInternalLinkIsLoading picks one link per URL pattern first, so 10 pages cover more page types
+- Every check has a Cypress spec that proves it fails on a broken page
+- Document all commands in the readme and remove ttRunTestifyBaseTests, which never existed
+- Add the official Cypress AI skills for development and a GitHub Actions workflow
+- Remove the missing scripts/release.js from the release script
+
 ## 2.2.10
 
 - Export the ttEl function from the package index so page objects can call it synchronously inside getters for automatic name extraction in the command log
