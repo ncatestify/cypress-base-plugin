@@ -6,6 +6,11 @@ export const ttValidateLanguageTag = (language: string = 'de'): void => {
   cy.ttEl('html', 'htmlElement')
     .invoke('attr', 'lang')
     .then((langTag: string) => {
-      expect(langTag.toLowerCase()).to.contain(language)
+      const actual = langTag.toLowerCase()
+      const expected = language.toLowerCase()
+      expect(
+        actual === expected || actual.startsWith(`${expected}-`),
+        `Expected html lang "${langTag}" to match "${language}"`
+      ).to.be.true
     })
 }
