@@ -256,7 +256,8 @@ cy.ttValidateFavicon()
 cy.ttValidateCanonicalUrl() // Also fails if a subpage points to the homepage
 
 // Check language tag
-cy.ttValidateLanguageTag('de') // German
+cy.ttValidateLanguageTag('de') // German, including de-DE and de-AT
+cy.ttValidateLanguageTag('de-DE') // German as used in Germany, case-insensitive
 cy.ttValidateLanguageTag('en') // English
 
 // Check that a visible imprint link exists and can be clicked.

@@ -1,48 +1,53 @@
-import { describe, test, expect, vi, beforeEach } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
+import { ttValidateLanguageTag } from '../src/commands/tt-validate-language-tag'
 
 describe('ttValidateLanguageTag', () => {
-  let cy: any
+  let langTag: string
 
   beforeEach(() => {
-    cy = {
+    langTag = 'de'
+    vi.stubGlobal('cy', {
       log: vi.fn(),
       ttEl: vi.fn(() => ({
-        should: vi.fn(() => ({
-          invoke: vi.fn(() => ({
-            then: vi.fn((cb: any) => cb('de'))
-          }))
-        })),
+        should: vi.fn(),
         invoke: vi.fn(() => ({
-          then: vi.fn((cb: any) => cb('de'))
+          then: (cb: (value: string) => void) => cb(langTag)
         }))
       }))
-    }
-    global.cy = cy
-    global.expect = ((value: any) => ({
-      to: {
-        contain: vi.fn()
-      }
-    })) as any
+    })
   })
 
-  test('logs command start', async () => {
-    const { ttValidateLanguageTag } =
-      await import('../src/commands/tt-validate-language-tag')
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  test('logs command start', () => {
     ttValidateLanguageTag('de')
     expect(cy.log).toHaveBeenCalledWith('ttValidateLanguageTag - NCA TESTIFY')
   })
 
-  test('calls ttEl with html selector', async () => {
-    const { ttValidateLanguageTag } =
-      await import('../src/commands/tt-validate-language-tag')
+  test('calls ttEl with html selector', () => {
     ttValidateLanguageTag('de')
     expect(cy.ttEl).toHaveBeenCalledWith('html', 'htmlElement')
   })
 
-  test('uses de as default language', async () => {
-    const { ttValidateLanguageTag } =
-      await import('../src/commands/tt-validate-language-tag')
+  test.each(['de', 'de-DE', 'de-AT'])('accepts %s by default', (tag) => {
+    langTag = tag
     ttValidateLanguageTag()
-    expect(cy.ttEl).toHaveBeenCalledWith('html', 'htmlElement')
+  })
+
+  test('matches a regional tag case-insensitively', () => {
+    langTag = 'de-de'
+    ttValidateLanguageTag('de-DE')
+  })
+
+  test.each(['en-DE', 'den'])('rejects %s as German', (tag) => {
+    langTag = tag
+    expect(() => ttValidateLanguageTag()).toThrow(/de/)
+  })
+
+  test('requires the requested region when specified', () => {
+    langTag = 'de-AT'
+    expect(() => ttValidateLanguageTag('de-DE')).toThrow(/de-DE/)
   })
 })
